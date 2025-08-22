@@ -1,0 +1,94 @@
+# Gemini Chat Plugin Configuration
+
+# Gemini API Configuration
+gemini:
+  # Your Gemini API key - Get one from https://makersuite.google.com/app/apikey
+  api-key: "YOUR_GEMINI_API_KEY_HERE"
+  
+  # Gemini API endpoint
+  api-url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent"
+  
+  # Request timeout in seconds
+  timeout: 30
+
+# Chat trigger configuration
+triggers:
+  # List of triggers that will activate the AI response
+  # Players can type @ChatGPT, @AI, etc. to trigger responses
+  - "@ChatGPT"
+  - "@AI"
+  - "@Gemini"
+
+# Response formatting
+formatting:
+  # The display name for the AI in chat
+  bot-name: "ChatGPT"
+  
+  # Chat format: {bot_name} will be replaced with bot-name, {message} with the AI response
+  # Color codes supported: &0-&9, &a-&f, &k-&o, &r
+  chat-format: "&f<{bot_name}> {message}"
+  
+  # Maximum length of AI response (to prevent spam)
+  max-response-length: 500
+
+# Rate limiting
+rate-limit:
+  # Enable rate limiting to prevent spam
+  enabled: true
+  
+  # Cooldown in seconds between requests per player
+  cooldown-seconds: 10
+  
+  # Maximum requests per player per hour
+  max-requests-per-hour: 20
+
+# System prompt configuration
+system:
+  # System prompt to give context to the AI
+  prompt: "You are a helpful assistant in a Minecraft server. Keep responses brief and friendly. Only mention player context when it's relevant to their question. Avoid using markdown formatting."
+  
+  # Whether to include player name in the prompt
+  include-player-name: true
+
+# Chat history tracking
+chat-history:
+  # Enable chat history tracking
+  enabled: true
+  
+  # Maximum number of chat messages to keep in memory (high limit by default)
+  max-history-size: 1000
+  
+  # Number of recent messages to include as context for AI responses
+  context-size: 20
+  
+  # Whether to include chat history in regular AI responses
+  include-in-responses: true
+
+# Death insults feature
+death-insults:
+  # Enable AI-generated death insults when players die
+  enabled: true
+  
+  # Cooldown between death insults for the same player (seconds)
+  cooldown-seconds: 30
+
+# Player context
+player-context:
+  # Enable rich player context (location, inventory, biome, etc.)
+  enabled: true
+  
+  # Smart context mode - only includes relevant information based on the question
+  # If false, includes all context every time (old behavior)
+  smart-context: true
+  
+  # Include player's coordinates in context
+  include-coordinates: true
+  
+  # Include player's inventory summary in context
+  include-inventory: true
+  
+  # Include biome and world information
+  include-environment: true
+  
+  # Include player stats (health, food, XP)
+  include-stats: true

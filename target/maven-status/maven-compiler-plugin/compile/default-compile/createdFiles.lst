@@ -1,0 +1,9 @@
+com/example/geminichat/SmartContextProvider.class
+com/example/geminichat/GeminiApiClient.class
+com/example/geminichat/PlayerContextProvider.class
+com/example/geminichat/GeminiChatPlugin.class
+com/example/geminichat/DeathListener.class
+com/example/geminichat/ChatListener.class
+com/example/geminichat/ConfigManager.class
+com/example/geminichat/ChatHistoryManager$ChatMessage.class
+com/example/geminichat/ChatHistoryManager.class

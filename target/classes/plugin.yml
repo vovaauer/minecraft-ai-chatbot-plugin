@@ -1,0 +1,19 @@
+name: GeminiChatPlugin
+version: 1.0.0
+main: com.example.geminichat.GeminiChatPlugin
+api-version: 1.20
+folia-supported: true
+description: A Paper/Folia plugin that uses Gemini API to respond to player messages
+author: OpenHands
+website: https://github.com/example/gemini-chat-plugin
+
+permissions:
+  geminichat.admin:
+    description: Allows access to admin commands
+    default: op
+
+commands:
+  geminichat:
+    description: Main command for Gemini Chat Plugin
+    usage: /geminichat reload
+    permission: geminichat.admin

@@ -1,0 +1,55 @@
+# Example Configuration for Gemini Chat Plugin
+# Copy this to plugins/GeminiChatPlugin/config.yml and modify as needed
+
+# Gemini API Configuration
+gemini:
+  # REQUIRED: Get your API key from https://makersuite.google.com/app/apikey
+  api-key: "YOUR_GEMINI_API_KEY_HERE"
+  
+  # API endpoint (usually don't need to change this)
+  api-url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent"
+  
+  # Request timeout in seconds
+  timeout: 30
+
+# Chat trigger configuration
+triggers:
+  # Players can use any of these to trigger the AI
+  - "@ChatGPT"
+  - "@chatgpt"
+  - "@AI"
+  - "@ai"
+  - "@Gemini"
+  - "@gemini"
+  - "@Bot"
+
+# Response formatting
+formatting:
+  # The display name for the AI in chat
+  bot-name: "ChatGPT"
+  
+  # Chat format: {bot_name} = bot name, {message} = AI response
+  # Color codes: &0-&9 (colors), &a-&f (more colors), &l (bold), &o (italic), &r (reset)
+  chat-format: "&f<{bot_name}> {message}"
+  
+  # Maximum length of AI response (prevents spam)
+  max-response-length: 500
+
+# Rate limiting to prevent abuse
+rate-limit:
+  # Enable rate limiting
+  enabled: true
+  
+  # Cooldown between requests per player (seconds)
+  cooldown-seconds: 10
+  
+  # Maximum requests per player per hour
+  max-requests-per-hour: 20
+
+# System prompt configuration
+system:
+  # Instructions for the AI on how to behave
+  prompt: "You are a helpful assistant in a Minecraft server. Keep responses brief and friendly. Avoid using markdown formatting."
+  
+  # Whether to include the player's name in the prompt
+  include-player-name: true
